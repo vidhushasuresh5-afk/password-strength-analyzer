@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Analyzer</title>
+
+    <style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #10172B, #252044);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 80px 15px;
+    color: white;
+}
+
+.container {
+    background-color: #1D2942;
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+h1 {
+    color: #A78BFA;
+    font-size: 28px;
+}
+
+p {
+    color: #D5DDF0;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: 1px solid #46516B;
+    border-radius: 8px;
+    background: #10172B;
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #A0A9BD;
+}
+
+button {
+    background: #7653D6;
+    color: white;
+    padding: 12px 20px;
+    margin: 10px 4px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #9275EC;
+}
+
+.strength-meter {
+    width: 100%;
+    height: 10px;
+    background: #374151;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+#strength-bar {
+    width: 0%;
+    height: 10px;
+    background: red;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+#result {
+    font-weight: bold;
+    margin-top: 15px;
+}
+            </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Password Strength Analyzer</h1>
+
+        <p>Check how strong your password is!</p>
+           <br>
+
+<input
+    type="password"
+    id="password"
+    placeholder="Enter your password"
+    oninput="checkRequirements();
+    checkPassword()"
+>
+<button type="button"
+ onclick="togglePassword()">
+    Show / Hide
+</button>
+
+<br><br>
+<button onclick="checkPassword()">Check Strength</button>
+<div class="strength-meter">
+    <div id="strength-bar"></div>
+</div>
+<p id="result"></p>
+<p id="score">Security Score:0/100</p>
+<div class="requirements">
+
+    <p id="length">❌ At least 8 characters</p>
+
+    <p id="uppercase">❌ One uppercase letter</p>
+
+    <p id="lowercase">❌ One lowercase letter</p>
+
+    <p id="number">❌ One number</p>
+
+    <p id="special">❌ One special character</p>
+
+</div>
+    </div>
+
+</body>
+</html>
+<script>
+function checkPassword() {
+
+    let password = document.getElementById("password").value;
+    let score = 0;
+
+    let result = document.getElementById("result");
+    let bar = document.getElementById("strength-bar");
+
+    // Check password requirements
+
+    if (password.length >= 8) {
+        score++;
+    }
+
+    if (/[A-Z]/.test(password)) {
+        score++;
+    }
+
+    if (/[a-z]/.test(password)) {
+        score++;
+    }
+
+    if (/[0-9]/.test(password)) {
+        score++;
+    }
+
+    if (/[^A-Za-z0-9]/.test(password)) {
+        score++;
+    }
+document.getElementById("score").textContent="Security Score: " + (score * 20) + "/100";
+
+    // Empty password
+
+    if (password.length === 0) {
+        result.innerHTML = "Please enter a password";
+        bar.style.width = "0%";
+        bar.style.backgroundColor = "red";
+        return;
+    }
+
+    // Update strength bar
+
+    bar.style.width = (score * 20) + "%";
+
+    if (score <= 2) {
+        bar.style.backgroundColor = "red";
+        result.innerHTML = "Weak Password";
+    }
+    else if (score <= 3) {
+        bar.style.backgroundColor = "orange";
+        result.innerHTML = "Medium Password";
+    }
+    else {
+        bar.style.backgroundColor = "green";
+        result.innerHTML = "Strong Password";
+    }
+}
+function togglePassword() {
+
+    let password = document.getElementById("password");
+
+    if (password.type === "password") {
+        password.type = "text";
+    }
+    else {
+        password.type = "password";
+    }
+
+}
+function checkRequirements() {
+
+    let password = document.getElementById("password").value;
+
+    let length = document.getElementById("length");
+    let uppercase = document.getElementById("uppercase");
+    let lowercase = document.getElementById("lowercase");
+    let number = document.getElementById("number");
+    let special = document.getElementById("special");
+
+    length.innerHTML = password.length >= 8
+        ? "✅ At least 8 characters"
+        : "❌ At least 8 characters";
+
+    uppercase.innerHTML = /[A-Z]/.test(password)
+        ? "✅ One uppercase letter"
+        : "❌ One uppercase letter";
+
+    lowercase.innerHTML = /[a-z]/.test(password)
+        ? "✅ One lowercase letter"
+        : "❌ One lowercase letter";
+
+    number.innerHTML = /[0-9]/.test(password)
+        ? "✅ One number"
+        : "❌ One number";
+
+    special.innerHTML = /[^A-Za-z0-9]/.test(password)
+        ? "✅ One special character"
+        : "❌ One special character";
+}
+</script>
